@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #05050a;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(0, 212, 255, 0.12), transparent 38%),
+      #05050a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .cine-glass {
+    @apply bg-[#0B0B14]/80 backdrop-blur-xl border border-white/10;
+  }
+
+  .cine-card {
+    @apply bg-[#11111E]/90 border border-white/10 rounded-2xl transition-all duration-300;
+  }
+
+  .cine-card:hover {
+    @apply border-[#00D4FF]/40 shadow-[0_0_28px_rgba(0,212,255,0.16)];
+    transform: translateY(-4px);
+  }
+
+  .cine-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white
+      bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#00D4FF]
+      hover:brightness-110 active:scale-[0.98] transition-all duration-200
+      shadow-[0_0_22px_rgba(124,58,237,0.38)] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cine-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-slate-200
+      bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#00D4FF]/40
+      active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cine-input {
+    @apply w-full px-4 py-2.5 rounded-xl bg-[#090912] border border-white/15 text-slate-100
+      placeholder:text-slate-500 focus:outline-none focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/20
+      transition-all duration-200;
+  }
+
+  .cine-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #00d4ff);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #9333ea, #38bdf8);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out forwards;
+}
